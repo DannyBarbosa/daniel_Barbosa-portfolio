@@ -1,0 +1,96 @@
+
+<style>
+  .container {
+  max-width: 1000px;
+  margin: auto;
+  background-color: #fdfdfd;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Título */
+h2 {
+  font-weight: 700;
+  color: #700;
+}
+
+/* Tabela */
+.table {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Cabeçalho escuro com bordas */
+.table thead.table-dark th {
+  background-color: #200;
+  color: white;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  border: none;
+}
+
+/* Linhas alternadas */
+.table tbody tr:nth-child(even) {
+  background-color: #f18;
+}
+
+/* Linhas ao passar o mouse */
+.table-hover tbody tr:hover {
+  background-color: #e2e6ea;
+}
+
+/* Células */
+.table td, .table th {
+  vertical-align: middle;
+  padding: 5px;
+}
+
+/* Rodapé */
+tfoot td {
+  background-color: #e9ecef;
+  font-size: 1rem;
+}
+
+/* Coloração condicional dos percentuais */
+td[style*="color:"] {
+  font-weight: bold;
+}
+
+/* Verde/Vermelho */
+td[style*="color:green"] {
+  color: #198754 !important;
+}
+
+td[style*="color:red"] {
+  color: #dc3545 !important;
+}
+</style>
+
+<table>
+  <tr *ngFor="let acao of acoes">
+    <td>{{ acao.nome }}</td>
+    <td>{{ acao.preco | currency:'EUR':'symbol':'1.2-2' }}</td>
+    <td>{{ acao.variacao }}%</td>
+    <td>
+      <button (click)="comprarAcao(acao)">Comprar</button>
+      <button (click)="editarAcao(acao)">Editar</button>
+    </td>
+  </tr>
+</table>
+<div class="card p-3 mb-4">
+  <h5>Consultar Preço de Ação</h5>
+  <div class="d-flex gap-2 align-items-center">
+    <input
+      class="form-control"
+      [(ngModel)]="tickerSelecionado"
+      placeholder="Insira o ticker (ex: MSFT)"
+    />
+    <button class="btn btn-primary" (click)="consultarPreco()">Ver Preço</button>
+  </div>
+
+  <div *ngIf="precoAtual !== null" class="mt-2">
+    <strong>Preço atual de {{ tickerSelecionado.toUpperCase() }}:</strong>
+    <span class="text-success">{{ precoAtual }} €</span>
+  </div>
+</div>
